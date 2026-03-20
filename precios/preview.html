@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabla de precios LatinCloud</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121933;
+      --panel-2:#182142;
+      --line:#2a3768;
+      --text:#eef2ff;
+      --muted:#aeb8d4;
+      --accent:#6ea8fe;
+      --accent-2:#7cf3c9;
+      --warn:#ffd166;
+      --danger:#ff7b7b;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#0a0f1d 0%, #0b1020 100%);
+      color:var(--text);
+    }
+
+    .container{
+      width:min(1400px, 94%);
+      margin:0 auto;
+      padding:32px 0 50px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg, rgba(110,168,254,.15), rgba(124,243,201,.08));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);
+      border-radius:24px;
+      padding:28px;
+      margin-bottom:24px;
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:clamp(28px, 4vw, 44px);
+      line-height:1.05;
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      max-width:980px;
+      line-height:1.6;
+    }
+
+    .toolbar{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .8fr .8fr;
+      gap:14px;
+      margin:22px 0 18px;
+    }
+
+    .card{
+      background:var(--panel);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+
+    label{
+      display:block;
+      font-size:13px;
+      color:var(--muted);
+      margin-bottom:8px;
+    }
+
+    input, select{
+      width:100%;
+      background:var(--panel-2);
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 14px;
+      outline:none;
+    }
+
+    .rate-box{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:6px;
+      min-height:92px;
+    }
+
+    .rate-top{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .rate-value{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .rate-meta{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .summary{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+      margin-bottom:20px;
+    }
+
+    .summary .stat{
+      background:var(--panel);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .summary .stat small{
+      color:var(--muted);
+      display:block;
+      margin-bottom:8px;
+    }
+
+    .summary .stat strong{
+      font-size:24px;
+    }
+
+    .table-wrap{
+      background:var(--panel);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .table-head{
+      padding:18px 20px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .table-head h2{
+      margin:0;
+      font-size:22px;
+    }
+
+    .table-head p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .table-scroll{
+      overflow:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:1150px;
+    }
+
+    th, td{
+      padding:14px 16px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      text-align:left;
+      vertical-align:top;
+    }
+
+    th{
+      position:sticky;
+      top:0;
+      background:#111831;
+      z-index:1;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      color:#c7d2f3;
+    }
+
+    tbody tr:hover{
+      background:rgba(255,255,255,.025);
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:600;
+      border:1px solid transparent;
+      white-space:nowrap;
+    }
+
+    .b-cat{ background:rgba(110,168,254,.12); color:#b8d1ff; border-color:rgba(110,168,254,.28); }
+    .b-discount{ background:rgba(124,243,201,.12); color:#aff8df; border-color:rgba(124,243,201,.25); }
+    .b-note{ background:rgba(255,209,102,.12); color:#ffe19c; border-color:rgba(255,209,102,.25); }
+
+    .muted{ color:var(--muted); }
+    .price-usd{ font-weight:700; }
+    .price-ars{ font-weight:700; color:var(--accent-2); }
+    .old-price{ text-decoration:line-through; color:#8e9ac2; }
+    .small{ font-size:12px; color:var(--muted); }
+
+    .footer-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    @media (max-width: 1100px){
+      .toolbar, .summary{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px){
+      .toolbar, .summary{
+        grid-template-columns:1fr;
+      }
+      .hero{
+        padding:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <h1>Precios LatinCloud en USD y ARS</h1>
+      <p>
+        Tabla consolidada para landing, con búsqueda, filtros y conversión automática a pesos argentinos según cotización del dólar.
+        Podés cambiar el tipo de dólar desde el selector.
+      </p>
+    </section>
+
+    <section class="toolbar">
+      <div class="card">
+        <label for="searchInput">Buscar producto o categoría</label>
+        <input id="searchInput" type="text" placeholder="Ej: VPS, WordPress, Altaris, SMTP..." />
+      </div>
+
+      <div class="card">
+        <label for="categoryFilter">Filtrar categoría</label>
+        <select id="categoryFilter">
+          <option value="all">Todas</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <label for="cycleFilter">Filtrar ciclo</label>
+        <select id="cycleFilter">
+          <option value="all">Todos</option>
+        </select>
+      </div>
+
+      <div class="card rate-box">
+        <div class="rate-top">Cotización usada para ARS</div>
+        <div class="rate-value" id="rateValue">Cargando...</div>
+        <div class="rate-meta">
+          <select id="dollarHouse">
+            <option value="blue" selected>Dólar blue</option>
+            <option value="oficial">Dólar oficial</option>
+            <option value="bolsa">Dólar bolsa</option>
+            <option value="cripto">Dólar cripto</option>
+            <option value="mayorista">Dólar mayorista</option>
+            <option value="turista">Dólar turista</option>
+            <option value="solidario">Dólar solidario</option>
+            <option value="contadoconliqui">Contado con liqui</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary" id="summaryCards"></section>
+
+    <section class="table-wrap">
+      <div class="table-head">
+        <div>
+          <h2>Tabla general de servicios</h2>
+          <p id="tableInfo">Mostrando todos los servicios cargados.</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Producto</th>
+              <th>Ciclo</th>
+              <th>Precio promo (USD)</th>
+              <th>Precio lista (USD)</th>
+              <th>Descuento</th>
+              <th>Precio promo (ARS)</th>
+              <th>Precio lista (ARS)</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody id="priceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Sugerencia: si querés usar siempre una cotización fija en vez de la API, podés reemplazar la llamada a
+      <code>https://api.argentinadatos.com/v1/cotizaciones/dolares/{casa}</code> por un valor hardcodeado.
+    </p>
+  </div>
+
+  <script>
+    const prices = [
+      // CLOUD HOSTING
+      { category:'Cloud Hosting', product:'Essential', cycle:'Mensual', promoUsd:5, listUsd:10, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'Cloud Hosting', product:'Essential', cycle:'Anual', promoUsd:60, listUsd:120, discount:'50% OFF', notes:'USD 5/mes · ahorro USD 60' },
+      { category:'Cloud Hosting', product:'Essential', cycle:'Bianual', promoUsd:96, listUsd:240, discount:'60% OFF', notes:'USD 4/mes · ahorro USD 144' },
+
+      { category:'Cloud Hosting', product:'Elevia', cycle:'Mensual', promoUsd:8, listUsd:15, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'Cloud Hosting', product:'Elevia', cycle:'Anual', promoUsd:90, listUsd:180, discount:'50% OFF', notes:'USD 8/mes · ahorro USD 90' },
+      { category:'Cloud Hosting', product:'Elevia', cycle:'Bianual', promoUsd:144, listUsd:360, discount:'60% OFF', notes:'USD 6/mes · ahorro USD 216' },
+
+      { category:'Cloud Hosting', product:'Vertex', cycle:'Mensual', promoUsd:10, listUsd:20, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'Cloud Hosting', product:'Vertex', cycle:'Anual', promoUsd:120, listUsd:240, discount:'50% OFF', notes:'USD 10/mes · ahorro USD 120' },
+      { category:'Cloud Hosting', product:'Vertex', cycle:'Bianual', promoUsd:192, listUsd:480, discount:'60% OFF', notes:'USD 8/mes · ahorro USD 288' },
+
+      { category:'Cloud Hosting', product:'Altaris', cycle:'Mensual', promoUsd:15, listUsd:30, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'Cloud Hosting', product:'Altaris', cycle:'Anual', promoUsd:180, listUsd:360, discount:'50% OFF', notes:'USD 15/mes · ahorro USD 180' },
+      { category:'Cloud Hosting', product:'Altaris', cycle:'Bianual', promoUsd:288, listUsd:720, discount:'60% OFF', notes:'USD 12/mes · ahorro USD 432' },
+
+      // WORDPRESS HOSTING
+      { category:'WordPress Hosting', product:'WP Essential', cycle:'Mensual', promoUsd:5, listUsd:10, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'WordPress Hosting', product:'WP Essential', cycle:'Anual', promoUsd:60, listUsd:120, discount:'50% OFF', notes:'USD 5/mes · ahorro USD 60' },
+      { category:'WordPress Hosting', product:'WP Essential', cycle:'Bianual', promoUsd:96, listUsd:240, discount:'60% OFF', notes:'USD 4/mes · ahorro USD 144' },
+
+      { category:'WordPress Hosting', product:'WP Elevia', cycle:'Anual', promoUsd:84, listUsd:180, discount:'50% OFF', notes:'USD 7/mes · ahorro USD 96' },
+      { category:'WordPress Hosting', product:'WP Elevia', cycle:'Bianual', promoUsd:144, listUsd:360, discount:'60% OFF', notes:'USD 6/mes · ahorro USD 216' },
+
+      { category:'WordPress Hosting', product:'WP Vertex', cycle:'Anual', promoUsd:120, listUsd:240, discount:'50% OFF', notes:'USD 10/mes · ahorro USD 120' },
+      { category:'WordPress Hosting', product:'WP Vertex', cycle:'Bianual', promoUsd:192, listUsd:480, discount:'60% OFF', notes:'USD 8/mes · ahorro USD 288' },
+
+      { category:'WordPress Hosting', product:'WP Altaris', cycle:'Mensual', promoUsd:15, listUsd:30, discount:'50% OFF', notes:'+2 meses bonificados' },
+      { category:'WordPress Hosting', product:'WP Altaris', cycle:'Anual', promoUsd:180, listUsd:360, discount:'50% OFF', notes:'USD 15/mes · ahorro USD 180' },
+      { category:'WordPress Hosting', product:'WP Altaris', cycle:'Bianual', promoUsd:288, listUsd:720, discount:'60% OFF', notes:'USD 12/mes · ahorro USD 432' },
+
+      // WEB HOSTING
+      { category:'Web Hosting', product:'Plan Classic (cPanel)', cycle:'Anual', promoUsd:84, listUsd:null, discount:'25% OFF', notes:'USD 5/mes · visible anual' },
+      { category:'Web Hosting', product:'Plan Classic (DirectAdmin)', cycle:'Anual', promoUsd:84, listUsd:null, discount:'25% OFF', notes:'USD 5/mes · visible anual' },
+      { category:'Web Hosting', product:'Plan Classic (Plesk)', cycle:'Anual', promoUsd:144, listUsd:null, discount:'25% OFF', notes:'USD 9/mes · visible anual' },
+
+      // RESELLER HOSTING
+      { category:'Reseller Hosting', product:'Reseller Linux 50 (DirectAdmin)', cycle:'Anual', promoUsd:252, listUsd:null, discount:'25% OFF', notes:'USD 16/mes · visible anual' },
+      { category:'Reseller Hosting', product:'Reseller Linux 50 (cPanel)', cycle:'Anual', promoUsd:252, listUsd:null, discount:'25% OFF', notes:'USD 16/mes · visible anual' },
+      { category:'Reseller Hosting', product:'Reseller Windows 50 (Plesk)', cycle:'Anual', promoUsd:336, listUsd:null, discount:'25% OFF', notes:'USD 21/mes · visible anual' },
+
+      // VPS
+      { category:'VPS', product:'VPS Profesional', cycle:'Mensual', promoUsd:33, listUsd:null, discount:'—', notes:'4 vCPU · 4 GB RAM · 60 GB SSD · 2 TB' },
+      { category:'VPS', product:'VPS Profesional', cycle:'Trimestral', promoUsd:63, listUsd:97, discount:'35% OFF', notes:'4 vCPU · 4 GB RAM · 60 GB SSD · 2 TB' },
+      { category:'VPS', product:'VPS Profesional', cycle:'Semestral', promoUsd:106, listUsd:193, discount:'45% OFF', notes:'4 vCPU · 4 GB RAM · 60 GB SSD · 2 TB' },
+
+      { category:'VPS', product:'VPS Enterprise', cycle:'Mensual', promoUsd:53, listUsd:null, discount:'—', notes:'8 vCPU · 8 GB RAM · 80 GB SSD · 4 TB' },
+      { category:'VPS', product:'VPS Enterprise', cycle:'Trimestral', promoUsd:102, listUsd:157, discount:'35% OFF', notes:'8 vCPU · 8 GB RAM · 80 GB SSD · 4 TB' },
+      { category:'VPS', product:'VPS Enterprise', cycle:'Semestral', promoUsd:172, listUsd:313, discount:'45% OFF', notes:'8 vCPU · 8 GB RAM · 80 GB SSD · 4 TB' },
+
+      { category:'VPS', product:'VPS Elite', cycle:'Mensual', promoUsd:93, listUsd:null, discount:'—', notes:'16 vCPU · 16 GB RAM · 100 GB SSD · 6 TB' },
+      { category:'VPS', product:'VPS Elite', cycle:'Trimestral', promoUsd:180, listUsd:277, discount:'35% OFF', notes:'16 vCPU · 16 GB RAM · 100 GB SSD · 6 TB' },
+      { category:'VPS', product:'VPS Elite', cycle:'Semestral', promoUsd:304, listUsd:553, discount:'45% OFF', notes:'16 vCPU · 16 GB RAM · 100 GB SSD · 6 TB' },
+
+      // COMPLEMENTOS
+      { category:'Complementos', product:'Cloud SMTP', cycle:'Mensual', promoUsd:11, listUsd:null, discount:'—', notes:'Contratando anualmente' },
+      { category:'Complementos', product:'Cloud Antispam', cycle:'Mensual', promoUsd:14, listUsd:null, discount:'—', notes:'Contratando anualmente' }
+    ];
+
+    let usdRate = null;
+    let usdHouse = 'blue';
+
+    const tableBody = document.getElementById('priceTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const cycleFilter = document.getElementById('cycleFilter');
+    const summaryCards = document.getElementById('summaryCards');
+    const tableInfo = document.getElementById('tableInfo');
+    const rateValue = document.getElementById('rateValue');
+    const dollarHouse = document.getElementById('dollarHouse');
+
+    function moneyUSD(value){
+      if(value === null || value === undefined) return '—';
+      return `USD ${value.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+    }
+
+    function moneyARS(value){
+      if(value === null || value === undefined || !usdRate) return '—';
+      return `$ ${Math.round(value * usdRate).toLocaleString('es-AR')}`;
+    }
+
+    function uniqueValues(arr, key){
+      return [...new Set(arr.map(x => x[key]).filter(Boolean))];
+    }
+
+    function fillFilters(){
+      uniqueValues(prices, 'category').forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        categoryFilter.appendChild(opt);
+      });
+
+      uniqueValues(prices, 'cycle').forEach(cycle => {
+        const opt = document.createElement('option');
+        opt.value = cycle;
+        opt.textContent = cycle;
+        cycleFilter.appendChild(opt);
+      });
+    }
+
+    function getFilteredData(){
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categoryFilter.value;
+      const cycle = cycleFilter.value;
+
+      return prices.filter(item => {
+        const matchesText =
+          !q ||
+          item.product.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.cycle.toLowerCase().includes(q) ||
+          item.notes.toLowerCase().includes(q);
+
+        const matchesCategory = cat === 'all' || item.category === cat;
+        const matchesCycle = cycle === 'all' || item.cycle === cycle;
+
+        return matchesText && matchesCategory && matchesCycle;
+      });
+    }
+
+    function renderSummary(data){
+      const totalServices = new Set(data.map(x => `${x.category}-${x.product}`)).size;
+      const totalRows = data.length;
+      const minPrice = data.length ? Math.min(...data.map(x => x.promoUsd)) : 0;
+      const maxPrice = data.length ? Math.max(...data.map(x => x.promoUsd)) : 0;
+
+      summaryCards.innerHTML = `
+        <div class="stat">
+          <small>Servicios únicos</small>
+          <strong>${totalServices}</strong>
+        </div>
+        <div class="stat">
+          <small>Filas mostradas</small>
+          <strong>${totalRows}</strong>
+        </div>
+        <div class="stat">
+          <small>Precio mínimo promo</small>
+          <strong>${moneyUSD(minPrice)}</strong>
+        </div>
+        <div class="stat">
+          <small>Precio máximo promo</small>
+          <strong>${moneyUSD(maxPrice)}</strong>
+        </div>
+      `;
+    }
+
+    function renderTable(){
+      const data = getFilteredData();
+      renderSummary(data);
+
+      tableInfo.textContent = `Mostrando ${data.length} fila(s) con dólar ${usdHouse}${usdRate ? ` a $ ${usdRate.toLocaleString('es-AR')}` : ''}.`;
+
+      tableBody.innerHTML = data.map(item => `
+        <tr>
+          <td><span class="badge b-cat">${item.category}</span></td>
+          <td>
+            <div><strong>${item.product}</strong></div>
+          </td>
+          <td>${item.cycle}</td>
+          <td class="price-usd">${moneyUSD(item.promoUsd)}</td>
+          <td>${item.listUsd ? `<span class="old-price">${moneyUSD(item.listUsd)}</span>` : '—'}</td>
+          <td>${item.discount && item.discount !== '—' ? `<span class="badge b-discount">${item.discount}</span>` : '—'}</td>
+          <td class="price-ars">${moneyARS(item.promoUsd)}</td>
+          <td>${item.listUsd ? moneyARS(item.listUsd) : '—'}</td>
+          <td>
+            ${item.notes ? `<span class="badge b-note">${item.notes}</span>` : '<span class="muted">—</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadDollarRate(house = 'blue'){
+      usdHouse = house;
+      rateValue.textContent = 'Cargando...';
+
+      try {
+        const res = await fetch(`https://api.argentinadatos.com/v1/cotizaciones/dolares/${house}`);
+        const data = await res.json();
+
+        // El endpoint devuelve un array histórico; tomamos el último registro disponible.
+        const last = Array.isArray(data) ? data[data.length - 1] : data;
+
+        usdRate = Number(last.venta || last.compra || 0);
+        rateValue.textContent = usdRate
+          ? `$ ${usdRate.toLocaleString('es-AR')}`
+          : 'Sin datos';
+
+        renderTable();
+      } catch (error) {
+        console.error('Error al cargar cotización:', error);
+        rateValue.textContent = 'Error API';
+        usdRate = null;
+        renderTable();
+      }
+    }
+
+    searchInput.addEventListener('input', renderTable);
+    categoryFilter.addEventListener('change', renderTable);
+    cycleFilter.addEventListener('change', renderTable);
+    dollarHouse.addEventListener('change', (e) => loadDollarRate(e.target.value));
+
+    fillFilters();
+    loadDollarRate('blue');
+  </script>
+</body>
+</html>
