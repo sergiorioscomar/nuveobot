@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuveobot - Infraestructura Cloud de Argentina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "☁️";
+            font-size: 32px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .services {
+            background: white;
+            padding: 80px 20px;
+            margin-top: 60px;
+        }
+
+        .services-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-item {
+            padding: 30px;
+            border-left: 4px solid #667eea;
+            background: #f9f9f9;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            background: #f0f4ff;
+            transform: translateX(10px);
+        }
+
+        .service-item h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .service-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Nuveobot</a>
+            <div>
+                <a href="#servicios">Servicios</a>
+                <a href="#caracteristicas">Características</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Infraestructura Cloud con Potencia</h1>
+        <p>Soluciones de hosting VPS, Cloud y Web desde Argentina para el mundo</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary">Comenzar Ahora</button>
+            <button class="btn btn-secondary">Conocer Más</button>
+        </div>
+    </section>
+
+    <section class="features" id="caracteristicas">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Alto Rendimiento</h3>
+            <p>Infraestructura optimizada para máxima velocidad y disponibilidad 24/7</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Seguridad Avanzada</h3>
+            <p>Protección completa con certificados SSL, firewalls y backups automáticos</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Alcance Global</h3>
+            <p>Servidores distribuidos para conectividad rápida desde cualquier lugar</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Soporte Técnico</h3>
+            <p>Equipo especializado en R&D listo para resolver cualquier desafío</p>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="services-content">
+            <h2>Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3>VPS Hosting</h3>
+                    <p>Servidores virtuales privados con recursos dedicados, control total y escalabilidad según tus necesidades.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Cloud Hosting</h3>
+                    <p>Infraestructura en la nube flexible, segura y altamente disponible para aplicaciones empresariales.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Web Hosting</h3>
+                    <p>Hosting compartido optimizado para sitios web con soporte completo y herramientas integradas.</p>
+                </div>
+                <div class="service-item">
+                    <h3>N8N Automation</h3>
+                    <p>Automatización de flujos de trabajo con n8n, integraciones avanzadas y orquestación de procesos.</p>
+                </div>
+                <div class="service-item">
+                    <h3>OpenClaw Integration</h3>
+                    <p>Integración de OpenClaw para gestión inteligente y automatización en tus servidores VPS.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Consultoría Tech</h3>
+                    <p>Asesoría especializada en arquitectura cloud, infraestructura y tecnologías web emergentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-content">
+            <h3>Nuveobot</h3>
+            <p>Infraestructura Cloud de Argentina para el Mundo</p>
+            <p>Buenos Aires, Argentina 🇦🇷</p>
+            <div class="footer-links">
+                <a href="mailto:info@nuveobot.com">info@nuveobot.com</a>
+                <a href="#">GitHub</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <p style="margin-top: 30px; opacity: 0.8;">© 2026 Nuveobot. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animaciones al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .service-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Efectos en botones CTA
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.cursor = 'pointer';
+            });
+
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('btn-primary')) {
+                    alert('¡Bienvenido a Nuveobot! Pronto podrás registrarte aquí.');
+                } else if (this.classList.contains('btn-secondary')) {
+                    document.querySelector('#servicios').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contador de visitas (localStorage)
+        function updateVisitCounter() {
+            let visits = localStorage.getItem('nuveobot_visits');
+            visits = visits ? parseInt(visits) + 1 : 1;
+            localStorage.setItem('nuveobot_visits', visits);
+            console.log(`Visitas totales: ${visits}`);
+        }
+
+        updateVisitCounter();
+
+        // Animación de entrada del header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Parallax effect en hero
+        document.addEventListener('mousemove', function(e) {
+            const hero = document.querySelector('.hero');
+            const moveX = (e.clientX / window.innerWidth) * 10;
+            const moveY = (e.clientY / window.innerHeight) * 10;
+            
+            hero.style.backgroundPosition = `${moveX}% ${moveY}%`;
+        });
+
+        // Validar email en footer (futuro formulario)
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        console.log('✨ Nuveobot UI cargada correctamente');
+        console.log('🚀 Sergio Rios - R&D Partner');
+    </script>
+</body>
+</html>
